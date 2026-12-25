@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLinks } from '../hooks/useLinks';
 import Button from '../components/Button';
-import Overview from '../components/Overview';
 import LinkForm from '../components/LinkForm';
 import LinkFilters from '../components/LinkFilters';
 import LinkTable from '../components/LinkTable';
@@ -29,7 +28,6 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <Overview />
       <LinkForm onCreated={reload} />
       <LinkFilters status={query.status} onChange={setFilter} />
 

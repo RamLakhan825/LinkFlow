@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { usePolling } from '../hooks/usePolling';
 
+import Overview from '../components/Overview';
+
 export default function Analytics() {
   const { data, error } = usePolling('/dashboard');
   const chart = data?.chart;
@@ -10,6 +12,8 @@ export default function Analytics() {
     <main className="mx-auto max-w-5xl p-6">
       <Link to="/" className="text-blue-600">Back to dashboard</Link>
       <h1 className="my-4 text-2xl font-bold">Analytics</h1>
+      
+            <Overview />
       <h2 className="mb-2 font-bold">Visits in the last 7 days (UTC)</h2>
 
       {error && <p className="text-red-600">{error}</p>}
