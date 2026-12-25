@@ -1,16 +1,26 @@
-const date = (value) => (value ? new Date(value).toLocaleDateString() : 'Never');
+import { useState } from 'react';
+import Button from './Button';
 
-export default function LinkTable({ links }) {
-  if (!links.length) return <p>No links yet. Create your first one above.</p>;
+const date = (value) => (value ? new Date(value).toLocaleDateString() : 'Never');
+const headings = ['Original URL', 'Short URL', 'Status', 'Visits', 'Created', 'Expires', 'Actions'];
+
+export default function LinkTable({ links, onEdit, onDelete }) {
+  const [copied, setCopied] = useState('');
+
+  async function copy(id, url) {
+    await navigator.clipboard.writeText(url);
+    setCopied(id);
+    setTimeout(() => setCopied(''), 1500);
+  }
+
+  if (!links.length) return <p>No links found.</p>;
 
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b">
-            {['Original URL', 'Short URL', 'Status', 'Visits', 'Created', 'Expires', 'Actions'].map((h) => (
-              <th key={h} className="p-2">{h}</th>
-            ))}
+            {headings.map((h) => <th key={h} className="p-2">{h}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -24,7 +34,11 @@ export default function LinkTable({ links }) {
                 <td className="p-2">{link.visitCount}</td>
                 <td className="p-2">{date(link.createdAt)}</td>
                 <td className="p-2">{date(link.expiresAt)}</td>
-                <td className="p-2"><button onClick={() => navigator.clipboard.writeText(shortUrl)} className="rounded border px-2 py-1 transition-all duration-150 hover:bg-gray-100 active:scale-95 active:bg-green-100 active:border-green-500">Copy</button></td>
+                <td className="p-2 whitespace-nowrap">
+                  <Button onClick={() => copy(link.id, shortUrl)}>{copied === link.id ? 'Copied!' : 'Copy'}</Button>
+                  <Button onClick={() => onEdit(link)} className="ml-2">Edit</Button>
+                  <Button onClick={() => onDelete(link)} variant="danger" className="ml-2">Delete</Button>
+                </td>
               </tr>
             );
           })}

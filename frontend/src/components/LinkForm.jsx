@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
+import Button from './Button';
+import Input from './Input';
 
 export default function LinkForm({ onCreated }) {
   const [error, setError] = useState('');
@@ -27,12 +29,12 @@ export default function LinkForm({ onCreated }) {
 
   return (
     <form onSubmit={handleSubmit} className="my-6 flex flex-wrap items-end gap-3">
-      <input name="originalUrl" type="url" required placeholder="https://example.com/page" className="min-w-64 flex-1 rounded border p-2" />
+      <Input name="originalUrl" type="url" required placeholder="https://example.com/page" className="min-w-64 flex-1" />
       <label className="text-sm">
         Expires (optional)
-        <input name="expiresAt" type="datetime-local" className="block rounded border p-2" />
+        <Input name="expiresAt" type="datetime-local" className="block" />
       </label>
-      <button disabled={busy} className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50">Shorten</button>
+      <Button variant="primary" disabled={busy}>{busy ? 'Shortening...' : 'Shorten'}</Button>
       {error && <p className="w-full text-sm text-red-600">{error}</p>}
     </form>
   );

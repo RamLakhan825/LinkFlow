@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Button from '../components/Button';
+import Input from '../components/Input';
 
 export default function AuthPage({ mode }) {
   const { user, submit } = useAuth();
@@ -23,19 +25,17 @@ export default function AuthPage({ mode }) {
     }
   }
 
-  const input = 'w-full rounded border border-gray-300 p-2';
-
   return (
     <main className="mx-auto mt-20 max-w-sm p-6">
       <h1 className="mb-4 text-2xl font-bold">{isRegister ? 'Create account' : 'Log in'}</h1>
       <form onSubmit={handleSubmit} className="space-y-3">
-        {isRegister && <input name="name" placeholder="Name" required className={input} />}
-        <input name="email" type="email" placeholder="Email" required className={input} />
-        <input name="password" type="password" placeholder="Password" required minLength={8} className={input} />
+        {isRegister && <Input name="name" placeholder="Name" required className="w-full" />}
+        <Input name="email" type="email" placeholder="Email" required className="w-full" />
+        <Input name="password" type="password" placeholder="Password" required minLength={8} className="w-full" />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={busy} className="w-full rounded bg-blue-600 p-2 text-white disabled:opacity-50">
-          {busy ? 'Please wait…' : isRegister ? 'Register' : 'Log in'}
-        </button>
+        <Button variant="primary" disabled={busy} className="w-full">
+          {busy ? 'Please wait...' : isRegister ? 'Register' : 'Log in'}
+        </Button>
       </form>
       <Link to={isRegister ? '/login' : '/register'} className="mt-4 block text-sm text-blue-600">
         {isRegister ? 'Already have an account? Log in' : 'New here? Create an account'}
