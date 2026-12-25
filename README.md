@@ -92,10 +92,10 @@ frontend/src/
 - Daily analytics use UTC dates.
 
 ## Trade-offs and Limitations
-- A stolen JWT stays valid for up to 1 day, even after logout.
-- The rate limiter is in memory, so limits are per server instance.
+- A stolen JWT stays valid for up to 1 day, even after logout.No refresh token: sessions end 24 hours after login.
+- The rate limiter is in memory, so limits are per server instance.Login and registration share a limit of 20 failed attempts per IP per 15 minutes, so people on one network share it.
 - Regex search and skip pagination slow down on large datasets.
-- Total and daily counts are separate writes and can differ slightly.
+- Total and daily counts are separate writes and can differ slightly when redirect fails.
 - Visits include bots and repeat clicks.
 - Polling sends requests even when nothing has changed.
 - The database allows all IPs because the host has no fixed address.

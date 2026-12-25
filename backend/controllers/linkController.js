@@ -6,6 +6,16 @@ import DailyVisit from '../models/DailyVisit.js';
 
 const generateCode = customAlphabet('abcdefghijklmnopqrstuvwxyz', 7);
 
+async function createWithUniqueCode(data, attempts = 3) {
+  try {
+    return await Link.create({ ...data, code: generateCode() });
+  } catch (err) {
+    const isDuplicateCode = err.code === 11000 && err.keyPattern?.code;
+    if (isDuplicateCode && attempts > 1) return createWithUniqueCode(data, attempts - 1);
+    throw err;
+  }
+}
+
 const ownLink = (req) =>
   isValidObjectId(req.params.id) ? { _id: req.params.id, user: req.userId } : null;
 
@@ -13,7 +23,7 @@ const notFound = (res) => res.status(404).json({ message: 'Link not found' });
 
 export async function createLink(req, res) {
   const data = createSchema.parse(req.body);
-  const link = await Link.create({ ...data, user: req.userId, code: generateCode() });
+  const link = await createWithUniqueCode({ ...data, user: req.userId });
   res.status(201).json(link);
 }
 
